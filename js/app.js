@@ -28,7 +28,7 @@ const esriGray = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/servic
     attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
 });
 
-ortofotomapa.addTo(map);
+osm.addTo(map);
 
 function getZoneColor(typ) {
     if (typ === 'zakazana') return '#dc2626';
