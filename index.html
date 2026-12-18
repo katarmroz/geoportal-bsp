@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geoportal BSP – Analiza przedlotowa misji dronowych</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <span class="brand-badge">BSP / VLOS</span>
+            <div>
+                <h1>Geoportal analizy przedlotowej misji dronowych</h1>
+                <p>Strefy geograficzne, punkty startowe, planowane trasy nalotu oraz pomiar zasięgu VLOS</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-header" id="btn-toggle-sidebar">Ukryj panel</button>
+            <button class="btn-header" id="btn-reset-view">Widok domyślny</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside id="sidebar">
+            <div class="sidebar-section">
+                <h3>Podsumowanie danych</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-zones">0</div>
+                        <div class="stat-label">Strefy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-points">0</div>
+                        <div class="stat-label">Startowiska</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-val" id="stat-routes">0</div>
+                        <div class="stat-label">Trasy</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Filtruj strefy geograficzne</h3>
+                <div class="filter-buttons" id="zone-filters">
+                    <button class="filter-btn active" data-type="wszystkie">Wszystkie</button>
+                    <button class="filter-btn" data-type="zakazana">Zakazane</button>
+                    <button class="filter-btn" data-type="ograniczona">Ograniczone</button>
+                    <button class="filter-btn" data-type="informacyjna">Informacyjne</button>
+                    <button class="filter-btn" data-type="otwarta">Otwarte</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Punkty startowe (kliknij, aby zbliżyć)</h3>
+                <div class="point-list" id="point-list"></div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Lista kontrolna przed lotem</h3>
+                <div class="checklist" id="preflight-checklist">
+                    <label class="check-item"><input type="checkbox" class="preflight-cb"> Weryfikacja stref i check-in w DroneTower</label>
+                    <label class="check-item"><input type="checkbox" class="preflight-cb"> Pomiar trasy w zasięgu wzroku (VLOS)</label>
+                    <label class="check-item"><input type="checkbox" class="preflight-cb"> Sprawdzenie wiatru i indeksu Kp</label>
+                    <label class="check-item"><input type="checkbox" class="preflight-cb"> Stan akumulatorów i kalibracja RTH</label>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>Gotowość do startu</span>
+                    <span id="progress-label">0%</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="tip-box">
+                    <b>Pomiar VLOS:</b> Użyj ikony linijki w lewym górnym rogu mapy, aby wyznaczyć trasę nalotu od punktu startowego i zweryfikować odległość oraz azymut.
+                </div>
+            </div>
+        </aside>
+
+        <div id="map-wrapper">
+            <div id="map"></div>
+            <div class="coords-bar" id="coords-bar">WGS84: 52.19500° N, 21.02500° E | Zoom: 12</div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://ppete2.github.io/Leaflet.PolylineMeasure/Leaflet.PolylineMeasure.js"></script>
+    <script src="data/dane.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
